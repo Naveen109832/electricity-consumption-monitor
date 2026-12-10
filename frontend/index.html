@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Electricity Consumption Monitor: monitor smart, save energy, build a greener future.">
+  <title>Electricity Consumption Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2322C55E'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg>">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      try {
+        var t = localStorage.getItem("ecm_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage unavailable: keep default dark theme */ }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Shared SVG icon sprite (referenced with <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></symbol>
+      <symbol id="i-appliance" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="12" cy="13" r="4"></circle><line x1="8" y1="7" x2="9" y2="7"></line><line x1="15" y1="7" x2="16" y2="7"></line></symbol>
+      <symbol id="i-live" viewBox="0 0 24 24"><path d="M2 12h3l2.5-6 4 12 3-9 2 3H22"></path></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="19" y1="20" x2="19" y2="14"></line></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></symbol>
+      <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="8" x2="15" y2="8"></line><line x1="9" y1="12" x2="15" y2="12"></line></symbol>
+      <symbol id="i-tips" viewBox="0 0 24 24"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path></symbol>
+      <symbol id="i-reports" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M22 10h-4a2 2 0 0 0 0 4h4"></path><path d="M6 6V4h12"></path></symbol>
+      <symbol id="i-co2" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"></path></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient animated background (decorative) -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <svg class="float-bolt bolt-a" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>
+    <svg class="float-bolt bolt-b" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>
+    <svg class="float-bolt bolt-c" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>
+  </div>
+
+  <!-- Toast Notification Dispatcher -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ====================================================================
+       LANDING PAGE (public)
+       ==================================================================== -->
+  <div id="landing-page" class="landing" hidden>
+    <header class="landing-nav">
+      <a href="#" class="brand brand-lg" data-open-landing>
+        <span class="brand-mark"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <span class="brand-text">
+          <strong>Electricity Consumption</strong>
+          <small>Monitor</small>
+        </span>
+      </a>
+      <div class="landing-nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-auth="login">Sign In</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-auth="register">Get Started</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> Monitor Smart. Save Energy. Build a Greener Future.</span>
+        <h1>Take Control of Your <span class="gradient-text">Electricity Consumption.</span></h1>
+        <p class="hero-sub">
+          Break your household's power use down appliance by appliance, estimate your monthly bill in your own tariff,
+          see your carbon footprint, and get practical steps to save energy every day.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary btn-lg" data-open-auth="register">Start monitoring <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn-ghost btn-lg" data-open-auth="login">I already have an account</button>
+        </div>
+        <ul class="hero-chips">
+          <li><svg class="ic"><use href="#i-check"/></svg> Appliance-level breakdown</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Bill estimates in your tariff</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> CO<sub>2</sub> footprint per month</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-card glass">
+          <div class="preview-head">
+            <span class="pill pill-green"><span class="live-dot"></span> Dashboard preview</span>
+            <span class="preview-muted">Sample data</span>
+          </div>
+          <div class="preview-stats">
+            <div><span>Daily</span><strong>7.4 kWh</strong></div>
+            <div><span>Monthly bill</span><strong>₹1,665</strong></div>
+            <div><span>CO<sub>2</sub>/mo</span><strong>159 kg</strong></div>
+          </div>
+          <div class="preview-bars">
+            <i style="--h: 38%"></i><i style="--h: 52%"></i><i style="--h: 44%"></i><i style="--h: 66%"></i>
+            <i style="--h: 58%"></i><i style="--h: 81%"></i><i style="--h: 92%"></i><i style="--h: 70%"></i>
+            <i style="--h: 48%"></i><i style="--h: 35%"></i><i style="--h: 40%"></i><i style="--h: 62%"></i>
+          </div>
+          <div class="preview-foot">Hourly load profile · peak 19:00</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="landing-section">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need to understand your power use</h2>
+        <p>From a single fan to your whole home, see where your electricity goes and what it costs.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card glass">
+          <div class="feature-icon tone-blue"><svg class="ic"><use href="#i-dashboard"/></svg></div>
+          <h3>Smart dashboard</h3>
+          <p>Eight at-a-glance metrics: consumption, current power, bill, savings potential, carbon and monitoring status.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon tone-cyan"><svg class="ic"><use href="#i-live"/></svg></div>
+          <h3>Live monitoring</h3>
+          <p>Watch the current power draw update in real time, clearly marked when it is a simulated feed.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon tone-green"><svg class="ic"><use href="#i-analytics"/></svg></div>
+          <h3>Daily, weekly and monthly analytics</h3>
+          <p>Compare periods with interactive charts that show tooltips and animate as you explore.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon tone-amber"><svg class="ic"><use href="#i-bill"/></svg></div>
+          <h3>Bill estimator</h3>
+          <p>Enter your units, tariff, fixed charges and tax to estimate the bill before it arrives.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon tone-violet"><svg class="ic"><use href="#i-tips"/></svg></div>
+          <h3>Saving tips &amp; what-if</h3>
+          <p>Find phantom standby loads and test how changing hours or standby power would affect your bill.</p>
+        </article>
+        <article class="feature-card glass">
+          <div class="feature-icon tone-green"><svg class="ic"><use href="#i-reports"/></svg></div>
+          <h3>Downloadable reports</h3>
+          <p>Export appliance breakdowns and history as CSV, your full audit as JSON, or print a summary.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="benefit-band glass">
+        <div class="benefit">
+          <div class="feature-icon tone-green"><svg class="ic"><use href="#i-leaf"/></svg></div>
+          <div>
+            <h3>Save energy</h3>
+            <p>Spot the appliances that run longest or draw standby power, then trim them first.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="feature-icon tone-blue"><svg class="ic"><use href="#i-wallet"/></svg></div>
+          <div>
+            <h3>Lower your bill</h3>
+            <p>Estimates use your own tariff, so every saving is shown in money as well as kWh.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="feature-icon tone-cyan"><svg class="ic"><use href="#i-gauge"/></svg></div>
+          <div>
+            <h3>Benchmark yourself</h3>
+            <p>See how your per-person usage compares with typical urban or rural households.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="cta-band glass">
+        <div>
+          <h2>Build a greener home, one kilowatt-hour at a time.</h2>
+          <p>Create a free account, add your appliances in minutes, and see your results instantly.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" data-open-auth="register">Create your account</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <div>
+          <strong>Electricity Consumption Monitor</strong>
+          <small>Monitor Smart. Save Energy. Build a Greener Future.</small>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#" data-open-auth="login">Sign in</a>
+        <a href="#" data-open-auth="register">Create account</a>
+      </nav>
+      <p class="footer-note">&copy; 2026 Electricity Consumption Monitor. Estimates are based on declared appliances; simulated readings are labeled as demo data.</p>
+    </footer>
+  </div>
+
+  <!-- ====================================================================
+       AUTHENTICATION (Sign In / Create Account)
+       ==================================================================== -->
+  <div id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-card glass">
+      <a href="#" class="auth-back" data-open-landing><svg class="ic"><use href="#i-arrow"/></svg>&nbsp;Back to home</a>
+      <a href="#" class="brand brand-lg" data-open-landing>
+        <span class="brand-mark"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <span class="brand-text"><strong>Electricity Consumption</strong><small>Monitor</small></span>
+      </a>
+
+      <div class="auth-heading">
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-subtitle">Sign in to see your household's electricity monitor.</p>
+      </div>
+
+      <div class="segmented auth-toggle" role="tablist">
+        <button type="button" id="tab-login" class="active" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email address</label>
+          <input type="email" id="login-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+          <div class="field-error" data-error-for="login-email"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" class="form-input" placeholder="••••••••" autocomplete="current-password" required>
+          <div class="field-error" data-error-for="login-password"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-ripple">Sign In</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="register-form" novalidate hidden>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full name</label>
+          <input type="text" id="reg-name" name="name" class="form-input" placeholder="Jane Doe" autocomplete="name" maxlength="80" required>
+          <div class="field-error" data-error-for="reg-name"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email address</label>
+          <input type="email" id="reg-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+          <div class="field-error" data-error-for="reg-email"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 6 characters)</label>
+          <input type="password" id="reg-password" name="password" class="form-input" placeholder="••••••••" autocomplete="new-password" minlength="6" required>
+          <div class="field-error" data-error-for="reg-password"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="reg-members">Household members</label>
+            <input type="number" id="reg-members" name="members" class="form-input" min="1" max="50" step="1" value="3" required>
+            <div class="form-hint">People living in the home</div>
+            <div class="field-error" data-error-for="reg-members"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-tariff">Tariff (₹ / kWh)</label>
+            <input type="number" id="reg-tariff" name="tariff" class="form-input" min="0.1" max="100" step="0.1" value="7.5" required>
+            <div class="form-hint">Your electricity cost per unit</div>
+            <div class="field-error" data-error-for="reg-tariff"></div>
+          </div>
+        </div>
+        <fieldset class="form-group radio-group">
+          <legend class="form-label">Where do you live?</legend>
+          <label class="radio-chip"><input type="radio" name="locality_type" value="urban" checked> Urban (City)</label>
+          <label class="radio-chip"><input type="radio" name="locality_type" value="rural"> Rural (Village)</label>
+          <div class="form-hint">Your usage is compared with the matching Indian household average</div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary btn-block btn-ripple">Create Account &amp; Begin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       APP SHELL (sidebar + pages)
+       ==================================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <a href="#dashboard" class="brand" data-route-link="dashboard">
+          <span class="brand-mark"><svg class="ic"><use href="#i-bolt"/></svg></span>
+          <span class="brand-text"><strong>Electricity Consumption</strong><small>Monitor</small></span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-link" data-route="dashboard"><svg class="ic"><use href="#i-dashboard"/></svg><span>1. Dashboard</span></a>
+          <a href="#appliances" class="nav-link" data-route="appliances"><svg class="ic"><use href="#i-appliance"/></svg><span>Appliances</span></a>
+          <a href="#live" class="nav-link" data-route="live"><svg class="ic"><use href="#i-live"/></svg><span>2. Live Monitoring</span></a>
+          <a href="#analytics" class="nav-link" data-route="analytics"><svg class="ic"><use href="#i-analytics"/></svg><span>3. Analytics</span></a>
+          <a href="#history" class="nav-link" data-route="history"><svg class="ic"><use href="#i-history"/></svg><span>4. Energy History</span></a>
+          <a href="#bill" class="nav-link" data-route="bill"><svg class="ic"><use href="#i-bill"/></svg><span>5. Bill Estimator</span></a>
+          <a href="#tips" class="nav-link" data-route="tips"><svg class="ic"><use href="#i-tips"/></svg><span>6. Energy Saving Tips</span></a>
+          <a href="#reports" class="nav-link" data-route="reports"><svg class="ic"><use href="#i-reports"/></svg><span>7. Reports</span></a>
+          <a href="#settings" class="nav-link" data-route="settings"><svg class="ic"><use href="#i-settings"/></svg><span>8. Settings</span></a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div id="user-avatar-initial" class="user-avatar">U</div>
+          <div class="user-info">
+            <span id="sidebar-user-name" class="user-name">User</span>
+            <span id="sidebar-user-email" class="user-email">email@example.com</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">
+          <svg class="ic"><use href="#i-logout"/></svg> Sign Out
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg class="ic"><use href="#i-menu"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Overview of your household electricity use</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="live-pill" class="pill pill-neutral"><span class="live-dot"></span><span id="live-pill-text">Checking data…</span></span>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch theme">
+            <svg class="ic icon-sun"><use href="#i-sun"/></svg>
+            <svg class="ic icon-moon"><use href="#i-moon"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main" id="app-main">
+
+        <!-- ================================================================
+             1. DASHBOARD
+             ================================================================ -->
+        <section class="page" id="page-dashboard" data-page="dashboard">
+          <div class="empty-state" data-empty-for="dashboard" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-appliance"/></svg></div>
+            <h3>No appliances yet</h3>
+            <p>Add the appliances in your home to bring the dashboard to life.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="dash-content">
+            <div class="stat-grid">
+              <article class="stat-card accent-blue">
+                <div class="stat-icon"><svg class="ic"><use href="#i-bolt"/></svg></div>
+                <div class="stat-label">Total electricity (annual)</div>
+                <div class="stat-value"><span data-count id="st-total">0.00</span><span class="stat-unit">kWh</span></div>
+                <div class="stat-sub" id="st-total-sub">—</div>
+              </article>
+              <article class="stat-card accent-cyan">
+                <div class="stat-icon"><svg class="ic"><use href="#i-pulse"/></svg></div>
+                <div class="stat-label">Current power usage</div>
+                <div class="stat-value"><span data-count id="st-power">0.000</span><span class="stat-unit">kW</span></div>
+                <div class="stat-sub" id="st-power-sub">Estimated for this hour</div>
+              </article>
+              <article class="stat-card accent-green">
+                <div class="stat-icon"><svg class="ic"><use href="#i-analytics"/></svg></div>
+                <div class="stat-label">Daily energy consumption</div>
+                <div class="stat-value"><span data-count id="st-daily">0.00</span><span class="stat-unit">kWh/day</span></div>
+                <div class="stat-sub" id="st-daily-sub">—</div>
+              </article>
+              <article class="stat-card accent-violet">
+                <div class="stat-icon"><svg class="ic"><use href="#i-history"/></svg></div>
+                <div class="stat-label">Monthly energy consumption</div>
+                <div class="stat-value"><span data-count id="st-monthly">0.00</span><span class="stat-unit">kWh/mo</span></div>
+                <div class="stat-sub" id="st-monthly-sub">—</div>
+              </article>
+              <article class="stat-card accent-amber">
+                <div class="stat-icon"><svg class="ic"><use href="#i-wallet"/></svg></div>
+                <div class="stat-label">Estimated electricity bill</div>
+                <div class="stat-value"><span class="stat-prefix" id="st-bill-cur">₹</span><span data-count id="st-bill">0.00</span></div>
+                <div class="stat-sub" id="st-bill-sub">per month at your tariff</div>
+              </article>
+              <article class="stat-card accent-green">
+                <div class="stat-icon"><svg class="ic"><use href="#i-leaf"/></svg></div>
+                <div class="stat-label">Energy saving potential</div>
+                <div class="stat-value"><span data-count id="st-saving">0.0</span><span class="stat-unit">%</span></div>
+                <div class="stat-sub" id="st-saving-sub">From recommended actions</div>
+              </article>
+              <article class="stat-card accent-blue">
+                <div class="stat-icon"><svg class="ic"><use href="#i-co2"/></svg></div>
+                <div class="stat-label">Carbon footprint</div>
+                <div class="stat-value"><span data-count id="st-carbon">0.0</span><span class="stat-unit">kg CO₂e/mo</span></div>
+                <div class="stat-sub" id="st-carbon-sub">—</div>
+              </article>
+              <article class="stat-card accent-cyan status-card">
+                <div class="stat-icon"><svg class="ic"><use href="#i-target"/></svg></div>
+                <div class="stat-label">Real-time monitoring status</div>
+                <div class="stat-value stat-value-text" id="st-status">Not connected</div>
+                <div class="stat-sub" id="st-status-sub">No smart meter feed is connected to this app.</div>
+              </article>
+            </div>
+
+            <div class="chart-grid">
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Daily consumption by hour</h3><p>Estimated load profile from your appliances (kW)</p></div>
+                  <span class="pill pill-green">Your data</span>
+                </div>
+                <div class="chart-body" id="chart-daily"></div>
+              </article>
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Peak-hour consumption</h3><p id="peak-caption">Highest estimated load hour</p></div>
+                  <span class="pill pill-green">Your data</span>
+                </div>
+                <div class="chart-body" id="chart-peak"></div>
+              </article>
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Weekly comparison</h3><p>This week vs last week (kWh per day)</p></div>
+                  <span class="pill pill-amber">Demo data</span>
+                </div>
+                <div class="chart-body" id="chart-weekly"></div>
+              </article>
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Where the energy goes</h3><p>Share of monthly consumption by category</p></div>
+                  <span class="pill pill-green">Your data</span>
+                </div>
+                <div class="chart-body" id="chart-category"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             APPLIANCES (inventory - existing feature, kept)
+             ================================================================ -->
+        <section class="page" id="page-appliances" data-page="appliances">
+          <div class="card">
+            <div class="card-head">
+              <div><h3><svg class="ic"><use href="#i-appliance"/></svg> Add an appliance</h3><p>Pick a quick preset to fill typical wattage and hours, or enter your own.</p></div>
+              <a href="#settings" class="btn btn-ghost btn-sm" data-route-link="settings">Household settings</a>
+            </div>
+
+            <div class="preset-chips" id="preset-chips"></div>
+
+            <form id="add-appliance-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="add-app-name">Appliance name *</label>
+                  <input type="text" id="add-app-name" class="form-input" placeholder="e.g. Living room fan" maxlength="80" required>
+                  <div class="field-error" data-error-for="add-app-name"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-app-category">Category</label>
+                  <select id="add-app-category" class="form-select">
+                    <option value="climate">Climate (AC / Fan / Heater)</option>
+                    <option value="kitchen">Kitchen (Fridge / Microwave / Cooktop)</option>
+                    <option value="lighting">Lighting (LED / Bulbs / Tube light)</option>
+                    <option value="entertainment">Entertainment (TV / Audio / Console)</option>
+                    <option value="electronics">Electronics (PC / Laptop / Wi-Fi)</option>
+                    <option value="laundry">Laundry (Washing machine / Dryer)</option>
+                    <option value="other">Other (Geyser / Iron / Pumps)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="add-app-quantity">Quantity *</label>
+                  <input type="number" id="add-app-quantity" class="form-input" min="1" max="100" step="1" value="1" required>
+                  <div class="field-error" data-error-for="add-app-quantity"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-app-power">Average power (W) *</label>
+                  <input type="number" id="add-app-power" class="form-input" min="1" max="50000" step="1" placeholder="e.g. 75" required>
+                  <div class="form-hint">Power drawn while running</div>
+                  <div class="field-error" data-error-for="add-app-power"></div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="add-app-hours">Hours used per day (0–24) *</label>
+                  <input type="number" id="add-app-hours" class="form-input" min="0" max="24" step="any" inputmode="decimal" placeholder="e.g. 8 or 1.5" required>
+                  <div class="field-error" data-error-for="add-app-hours"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-app-standby">Standby power (W, optional)</label>
+                  <input type="number" id="add-app-standby" class="form-input" min="0" max="1000" step="0.5" value="0">
+                  <div class="form-hint">Phantom load while plugged in and idle</div>
+                  <div class="field-error" data-error-for="add-app-standby"></div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-ripple"><svg class="ic"><use href="#i-plus"/></svg> Add appliance</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Logged appliances <span class="count-badge" id="app-count">0</span></h3><p>Daily energy = Power (W) × Quantity × Hours ÷ 1000</p></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Appliance</th><th>Category</th><th>Qty</th><th>Power</th><th>Hours/day</th><th>Daily energy</th><th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="app-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. LIVE MONITORING
+             ================================================================ -->
+        <section class="page" id="page-live" data-page="live">
+          <div class="empty-state" data-empty-for="live" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-live"/></svg></div>
+            <h3>Nothing to monitor yet</h3>
+            <p>Add appliances first. The live view estimates current draw from what you log.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="live-content">
+            <div class="live-hero card">
+              <div>
+                <span class="pill pill-amber"><span class="live-dot"></span> Simulated live feed · demo data</span>
+                <div class="live-reading">
+                  <span data-count id="lv-value">0.000</span><span class="stat-unit">kW</span>
+                </div>
+                <p class="live-caption">Current power usage, updated every 2 seconds. No smart meter is connected, so values are simulated around your estimated hourly load.</p>
+              </div>
+              <div class="live-controls">
+                <button type="button" class="btn btn-secondary btn-ripple" id="lv-toggle"><svg class="ic"><use href="#i-pause"/></svg> <span>Pause feed</span></button>
+                <div class="live-meta">
+                  <div><span>Hour</span><strong id="lv-hour">—</strong></div>
+                  <div><span>Modelled load this hour</span><strong id="lv-base">—</strong></div>
+                  <div><span>Always-on standby</span><strong id="lv-standby">—</strong></div>
+                  <div><span>Last update</span><strong id="lv-last">—</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-head">
+                <div><h3>Power over the last minute</h3><p>Rolling window of simulated readings (kW)</p></div>
+                <span class="pill pill-amber">Demo data</span>
+              </div>
+              <div class="chart-body" id="chart-live"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. ANALYTICS
+             ================================================================ -->
+        <section class="page" id="page-analytics" data-page="analytics">
+          <div class="empty-state" data-empty-for="analytics" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-analytics"/></svg></div>
+            <h3>No analytics yet</h3>
+            <p>Add appliances to see daily, weekly and monthly reports.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="analytics-content">
+            <div class="toolbar card">
+              <div class="segmented" id="an-view" role="tablist" aria-label="Report period">
+                <button type="button" class="active" data-view="daily" role="tab" aria-selected="true">Daily</button>
+                <button type="button" data-view="weekly" role="tab" aria-selected="false">Weekly</button>
+                <button type="button" data-view="monthly" role="tab" aria-selected="false">Monthly</button>
+              </div>
+              <label class="inline-select">
+                <span>Date range</span>
+                <select id="an-range" class="form-select">
+                  <option value="7">Last 7 days</option>
+                  <option value="30" selected>Last 30 days</option>
+                  <option value="90">Last 90 days</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-head">
+                <div><h3 id="an-trend-title">Daily consumption trend</h3><p id="an-trend-sub">kWh per day over the selected range</p></div>
+                <span class="pill pill-amber">Demo data</span>
+              </div>
+              <div class="chart-body" id="chart-trend"></div>
+            </div>
+
+            <div class="chart-grid">
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Monthly usage</h3><p>Past 12 months (kWh)</p></div>
+                  <span class="pill pill-amber">Demo data</span>
+                </div>
+                <div class="chart-body" id="chart-monthly"></div>
+              </article>
+              <article class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Bill analysis</h3><p>Monthly cost by category</p></div>
+                  <span class="pill pill-green">Your data</span>
+                </div>
+                <div class="chart-body" id="chart-bill-cats"></div>
+              </article>
+            </div>
+
+            <article class="card chart-card">
+              <div class="card-head">
+                <div><h3>Energy efficiency comparison</h3><p id="eff-caption">Per-person daily use vs benchmarks</p></div>
+                <span class="pill pill-green">Your data</span>
+              </div>
+              <div class="chart-body" id="chart-efficiency"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div><h3>Period summary</h3><p>Totals for the selected range (demo series)</p></div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Period</th><th class="num">kWh</th><th class="num">Cost</th><th class="num">CO₂e (kg)</th></tr></thead>
+                  <tbody id="an-summary-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4. ENERGY HISTORY
+             ================================================================ -->
+        <section class="page" id="page-history" data-page="history">
+          <div class="empty-state" data-empty-for="history" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-history"/></svg></div>
+            <h3>No history yet</h3>
+            <p>Once appliances are logged, a day-by-day history appears here.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="history-content">
+            <div class="toolbar card">
+              <label class="inline-select">
+                <span>Date range</span>
+                <select id="hs-range" class="form-select">
+                  <option value="7">Last 7 days</option>
+                  <option value="30" selected>Last 30 days</option>
+                  <option value="90">Last 90 days</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-secondary btn-ripple" id="hs-export"><svg class="ic"><use href="#i-download"/></svg> Export CSV</button>
+            </div>
+
+            <div class="mini-stats">
+              <div class="card mini-stat"><span>Total kWh</span><strong id="hs-total">—</strong></div>
+              <div class="card mini-stat"><span>Average per day</span><strong id="hs-avg">—</strong></div>
+              <div class="card mini-stat"><span>Total cost</span><strong id="hs-cost">—</strong></div>
+              <div class="card mini-stat"><span>Total CO₂e</span><strong id="hs-carbon">—</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Day-by-day record</h3><p>Demo series generated from your current daily estimate</p></div>
+                <span class="pill pill-amber">Demo data</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Date</th><th>Day</th><th class="num">kWh</th><th class="num">Cost</th><th class="num">CO₂e (kg)</th></tr></thead>
+                  <tbody id="hs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. BILL ESTIMATOR
+             ================================================================ -->
+        <section class="page" id="page-bill" data-page="bill">
+          <div class="bill-layout">
+            <form class="card bill-form" id="bill-form" novalidate>
+              <div class="card-head">
+                <div><h3>Bill inputs</h3><p>Pre-filled from your appliances and tariff. Change any value.</p></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bl-units">Units consumed per month (kWh)</label>
+                <input type="number" id="bl-units" class="form-input" min="0" max="100000" step="0.1" required>
+                <div class="field-error" data-error-for="bl-units"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bl-tariff">Energy rate (per kWh)</label>
+                  <input type="number" id="bl-tariff" class="form-input" min="0" max="100" step="0.01" required>
+                  <div class="field-error" data-error-for="bl-tariff"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bl-fixed">Fixed / meter charge per month</label>
+                  <input type="number" id="bl-fixed" class="form-input" min="0" max="100000" step="0.01" value="0">
+                  <div class="field-error" data-error-for="bl-fixed"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bl-tax">Tax / surcharge (%)</label>
+                <input type="number" id="bl-tax" class="form-input" min="0" max="100" step="0.1" value="0">
+                <div class="form-hint">Applied to energy and fixed charges. Use your bill's own percentage.</div>
+                <div class="field-error" data-error-for="bl-tax"></div>
+              </div>
+            </form>
+
+            <div class="bill-results">
+              <div class="card bill-total-card">
+                <span class="stat-label">Estimated monthly bill</span>
+                <div class="bill-total" id="bl-total">—</div>
+                <div class="bill-meta">
+                  <div><span>Per day</span><strong id="bl-per-day">—</strong></div>
+                  <div><span>Effective rate</span><strong id="bl-effective">—</strong></div>
+                  <div><span>After recommended savings</span><strong id="bl-after">—</strong></div>
+                </div>
+              </div>
+              <div class="card chart-card">
+                <div class="card-head">
+                  <div><h3>Bill breakdown</h3><p>How each charge adds up</p></div>
+                </div>
+                <div class="chart-body" id="chart-bill-breakdown"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. ENERGY SAVING TIPS (+ detective analysis and what-if, kept)
+             ================================================================ -->
+        <section class="page" id="page-tips" data-page="tips">
+          <div class="empty-state" data-empty-for="tips" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-tips"/></svg></div>
+            <h3>No recommendations yet</h3>
+            <p>Add appliances and we will rank the biggest savings opportunities for you.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="tips-content">
+            <div class="verdict-banner card" id="tp-verdict">
+              <div class="verdict-icon" id="tp-verdict-icon"><svg class="ic"><use href="#i-shield"/></svg></div>
+              <div class="verdict-body">
+                <span class="stat-label">Efficiency grade</span>
+                <h3 id="tp-grade">—</h3>
+                <p id="tp-verdict-text">Log appliances to get your efficiency verdict.</p>
+              </div>
+              <div class="verdict-metrics">
+                <div><span>Per person / day</span><strong id="tp-pc">—</strong></div>
+                <div><span>Standby share</span><strong id="tp-standby">—</strong></div>
+              </div>
+            </div>
+
+            <div class="alert-banner" id="tp-vampire" hidden>
+              <svg class="ic"><use href="#i-alert"/></svg>
+              <div>
+                <strong id="tp-vampire-title">Standby drain detected</strong>
+                <p id="tp-vampire-desc"></p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Recommended actions</h3><p>Ranked by estimated monthly savings for your appliances</p></div>
+                <span class="count-badge" id="tp-recs-count">0</span>
+              </div>
+              <div class="rec-grid" id="tp-recs"></div>
+              <div class="empty-inline" id="tp-recs-zero" hidden>No major savings found. Your current usage is already efficient.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>What-if simulator</h3><p>Adjust hours or standby power to see the effect on your bill and carbon</p></div>
+                <button type="button" class="btn btn-ghost btn-sm" id="tp-sim-reset">Reset</button>
+              </div>
+              <div class="sim-layout">
+                <div class="sim-controls" id="tp-sim-controls"></div>
+                <div class="sim-results">
+                  <div class="sim-kpis">
+                    <div><span>Monthly reduction</span><strong id="tp-sim-pct">0.0%</strong></div>
+                    <div><span>Monthly savings</span><strong id="tp-sim-cost">—</strong></div>
+                    <div><span>Energy saved</span><strong id="tp-sim-kwh">—</strong></div>
+                    <div><span>Carbon avoided</span><strong id="tp-sim-carbon">—</strong></div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead><tr><th>Metric</th><th class="num">Baseline</th><th class="num">Simulated</th><th class="num">Change</th></tr></thead>
+                      <tbody id="tp-sim-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Everyday habits</h3><p>General guidance that works in most homes</p></div>
+              </div>
+              <ul class="tip-list">
+                <li><strong>Switch off unused lights.</strong> Lighting in empty rooms is an easy first saving.</li>
+                <li><strong>Cut standby power.</strong> Use a switched power strip for TVs, set-top boxes and chargers.</li>
+                <li><strong>Use LED lighting.</strong> LEDs use a fraction of the power of older bulbs and tubes.</li>
+                <li><strong>Trim idle runtime.</strong> Use timers or thermostats for AC, fans and geysers.</li>
+                <li><strong>Maintain appliances.</strong> Clean AC filters and fridge coils to keep compressors efficient.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             7. REPORTS
+             ================================================================ -->
+        <section class="page" id="page-reports" data-page="reports">
+          <div class="empty-state" data-empty-for="reports" hidden>
+            <div class="empty-icon"><svg class="ic"><use href="#i-reports"/></svg></div>
+            <h3>No report to build yet</h3>
+            <p>Add appliances to generate downloadable reports.</p>
+            <button type="button" class="btn btn-primary btn-ripple" data-route-link="appliances">Add appliances</button>
+          </div>
+
+          <div class="reports-content">
+            <div class="download-grid">
+              <article class="card download-card">
+                <div class="feature-icon tone-blue"><svg class="ic"><use href="#i-appliance"/></svg></div>
+                <h3>Appliance breakdown</h3>
+                <p>Every appliance with power, hours, daily, monthly and cost figures. Uses your data.</p>
+                <button type="button" class="btn btn-primary btn-ripple" id="rp-csv-appliances"><svg class="ic"><use href="#i-download"/></svg> Download CSV</button>
+              </article>
+              <article class="card download-card">
+                <div class="feature-icon tone-amber"><svg class="ic"><use href="#i-history"/></svg></div>
+                <h3>Consumption history</h3>
+                <p>Day-by-day kWh, cost and carbon for the selected range. Labeled as demo data in the file.</p>
+                <div class="download-inline">
+                  <select id="rp-range" class="form-select" aria-label="History range">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                  </select>
+                  <button type="button" class="btn btn-secondary btn-ripple" id="rp-csv-history"><svg class="ic"><use href="#i-download"/></svg> CSV</button>
+                </div>
+              </article>
+              <article class="card download-card">
+                <div class="feature-icon tone-green"><svg class="ic"><use href="#i-reports"/></svg></div>
+                <h3>Full audit (JSON)</h3>
+                <p>The complete audit summary, appliance data, locality benchmark and recommendations.</p>
+                <button type="button" class="btn btn-secondary btn-ripple" id="rp-json"><svg class="ic"><use href="#i-download"/></svg> Download JSON</button>
+              </article>
+              <article class="card download-card">
+                <div class="feature-icon tone-violet"><svg class="ic"><use href="#i-print"/></svg></div>
+                <h3>Print or save as PDF</h3>
+                <p>Print the audit certificate below, or choose "Save as PDF" in your print dialog.</p>
+                <button type="button" class="btn btn-secondary btn-ripple" id="rp-print"><svg class="ic"><use href="#i-print"/></svg> Print certificate</button>
+              </article>
+            </div>
+
+            <div class="card report-card" id="rp-certificate"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             8. SETTINGS
+             ================================================================ -->
+        <section class="page" id="page-settings" data-page="settings">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-head">
+                <div><h3><svg class="ic"><use href="#i-users"/></svg> Your profile</h3><p>Account details used across the app</p></div>
+              </div>
+              <dl class="profile-list">
+                <div><dt>Name</dt><dd id="st-profile-name">—</dd></div>
+                <div><dt>Email</dt><dd id="st-profile-email">—</dd></div>
+                <div><dt>Household</dt><dd id="st-profile-household">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Appearance</h3><p>Preferences are saved on this device</p></div>
+              </div>
+              <div class="pref-row">
+                <div><strong>Theme</strong><small>Dark navy or light</small></div>
+                <div class="segmented" id="st-theme" role="radiogroup" aria-label="Theme">
+                  <button type="button" data-theme-set="dark" role="radio" aria-checked="true">Dark</button>
+                  <button type="button" data-theme-set="light" role="radio" aria-checked="false">Light</button>
+                </div>
+              </div>
+              <div class="pref-row">
+                <div><strong>Reduce motion</strong><small>Turn off floating and count-up animations</small></div>
+                <label class="switch"><input type="checkbox" id="st-reduce-motion"><span class="switch-track"></span></label>
+              </div>
+            </div>
+
+            <form class="card settings-form" id="household-form" novalidate>
+              <div class="card-head">
+                <div><h3>Household settings</h3><p>Used for bill estimates, carbon and locality comparison</p></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="set-name">Household name</label>
+                  <input type="text" id="set-name" class="form-input" maxlength="80" required>
+                  <div class="field-error" data-error-for="set-name"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-dwelling">Dwelling type</label>
+                  <select id="set-dwelling" class="form-select">
+                    <option value="apartment">Apartment</option>
+                    <option value="independent_house">Independent house</option>
+                    <option value="villa">Villa</option>
+                    <option value="townhouse">Townhouse</option>
+                    <option value="dorm">Dorm / hostel</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="set-occupants">Household members</label>
+                  <input type="number" id="set-occupants" class="form-input" min="1" max="50" step="1" required>
+                  <div class="field-error" data-error-for="set-occupants"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-tariff">Tariff (per kWh)</label>
+                  <input type="number" id="set-tariff" class="form-input" min="0.1" max="100" step="0.1" required>
+                  <div class="field-error" data-error-for="set-tariff"></div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="set-currency">Currency symbol</label>
+                  <input type="text" id="set-currency" class="form-input" maxlength="5" required>
+                  <div class="field-error" data-error-for="set-currency"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-locality">Locality</label>
+                  <select id="set-locality" class="form-select">
+                    <option value="urban">Urban (City)</option>
+                    <option value="rural">Rural (Village)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-region">Grid region (carbon factor)</label>
+                <select id="set-region" class="form-select"></select>
+                <div class="form-hint" id="set-region-note"></div>
+              </div>
+              <div class="form-group" id="set-custom-wrap" hidden>
+                <label class="form-label" for="set-custom-factor">Custom emission factor (kg CO₂e / kWh)</label>
+                <input type="number" id="set-custom-factor" class="form-input" min="0" max="2" step="0.001">
+                <div class="field-error" data-error-for="set-custom-factor"></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-ripple">Save configuration</button>
+              </div>
+            </form>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Account</h3><p>Sign out of this device</p></div>
+              </div>
+              <button type="button" class="btn btn-danger btn-ripple" id="st-logout">Sign out</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: EDIT APPLIANCE
+       ==================================================================== -->
+  <div id="edit-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Edit appliance</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-appliance-form" novalidate>
+        <input type="hidden" id="edit-app-id">
+        <div class="form-group">
+          <label class="form-label" for="edit-app-name">Appliance name</label>
+          <input type="text" id="edit-app-name" class="form-input" maxlength="80" required>
+          <div class="field-error" data-error-for="edit-app-name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="edit-app-category">Category</label>
+            <select id="edit-app-category" class="form-select">
+              <option value="climate">Climate</option>
+              <option value="kitchen">Kitchen</option>
+              <option value="lighting">Lighting</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="electronics">Electronics</option>
+              <option value="laundry">Laundry</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-app-quantity">Quantity</label>
+            <input type="number" id="edit-app-quantity" class="form-input" min="1" max="100" step="1" required>
+            <div class="field-error" data-error-for="edit-app-quantity"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="edit-app-power">Power (W)</label>
+            <input type="number" id="edit-app-power" class="form-input" min="1" max="50000" step="1" required>
+            <div class="field-error" data-error-for="edit-app-power"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-app-hours">Hours per day</label>
+            <input type="number" id="edit-app-hours" class="form-input" min="0" max="24" step="any" required>
+            <div class="field-error" data-error-for="edit-app-hours"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-app-standby">Standby power (W)</label>
+          <input type="number" id="edit-app-standby" class="form-input" min="0" max="1000" step="0.5" value="0">
+          <div class="field-error" data-error-for="edit-app-standby"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-ripple">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: shared helpers first, then feature modules, then coordinator) -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/appliances.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/detective.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/household.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
